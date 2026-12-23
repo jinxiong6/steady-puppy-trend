@@ -19,12 +19,18 @@ A diversified momentum basket, built to earn a steady positive return each
 session rather than gamble on one name — the scoring punishes variance and
 down days far more than it rewards a single big day:
 
-- Deploy ~79% of equity across 11 liquid ETFs / mega-cap names with the
+- Deploy ~55% of equity across 11 liquid ETFs / mega-cap names with the
   strongest recent momentum (QQQ, SPY, SMH, XLK, META, AVGO, AMZN, GOOGL,
-  NVDA, IWM, XLF), no single order above 12% of equity.
-- Bank the day: flatten if the session is up >= +1.2% (lock a positive
-  split) or down <= -1.0% (cap a bad split).
-- Cut any single position down >= 2.5% from average cost.
+  NVDA, IWM, XLF), no single basket order above 9% of equity.
+- Satellite: ~25% of equity in TQQQ (3x Nasdaq-100; chosen over SOXL for
+  deeper liquidity and a broader, steadier index signal), bought only when
+  SPY, QQQ and TQQQ are all clearly above their previous close; trend
+  unclear means it stays in cash. Its own cut is -4% from average cost.
+- Bank the day: flatten if the session is up >= +2.0% or down <= -0.7%
+  (cap a bad split early; the scoring punishes down days heavily).
+- Cut any single basket position down >= 2.5% from average cost.
+- Lock-in: once cumulative race return reaches >= +3%, later sessions
+  de-risk to a ~20% basket with no satellite, still trading every session.
 - Flatten before the close every session — no overnight gap risk; the next
   session starts clean in cash.
 - Every race order is tagged `client_order_id` `mf1.<commit8>.<n>`.
